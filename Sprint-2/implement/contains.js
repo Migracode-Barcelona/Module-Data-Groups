@@ -1,3 +1,7 @@
-function contains() {}
+function contains(obj, propertyName) {
+  if (typeof obj !== "object" || obj === null || Array.isArray(obj)) {
+    return false;
+  }
 
-module.exports = contains;
+  return Object.hasOwn(obj, propertyName);
+}
