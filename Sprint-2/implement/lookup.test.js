@@ -1,35 +1,49 @@
 const createLookup = require("./lookup.js");
 
-test.todo("creates a country currency code lookup for multiple codes");
+describe("createLookup", () => {
+  test("creates a country currency code lookup for multiple codes", () => {
+    const input = [
+      ["US", "USD"],
+      ["CA", "CAD"],
+    ];
 
-/*
+    const output = createLookup(input);
 
-Create a lookup object of key value pairs from an array of code pairs
+    expect(output).toEqual({
+      US: "USD",
+      CA: "CAD",
+    });
+  });
 
-Acceptance Criteria:
+  test("returns an empty object for an empty array", () => {
+    expect(createLookup([])).toEqual({});
+  });
 
-Given
- - An array of arrays representing country code and currency code pairs
-   e.g. [['US', 'USD'], ['CA', 'CAD']]
+  test("handles a single country-currency pair", () => {
+    expect(createLookup([["GB", "GBP"]])).toEqual({
+      GB: "GBP",
+    });
+  });
 
-When
- - createLookup function is called with the country-currency array as an argument
+  test("ignores invalid pairs", () => {
+    const input = [
+      ["US", "USD"],
+      ["CA"],            // invalid
+      ["FR", "EUR"],
+      "not a pair",      // invalid
+      ["DE", "EUR"],
+    ];
 
-Then
- - It should return an object where:
- - The keys are the country codes
- - The values are the corresponding currency codes
+    expect(createLookup(input)).toEqual({
+      US: "USD",
+      FR: "EUR",
+      DE: "EUR",
+    });
+  });
 
-Example
-Given: [['US', 'USD'], ['CA', 'CAD']]
-
-When
-createLookup(countryCurrencyPairs) is called
-
-Then
-It should return:
- {
-   'US': 'USD',
-   'CA': 'CAD'
- }
-*/
+  test("returns empty object for invalid input", () => {
+    expect(createLookup(null)).toEqual({});
+    expect(createLookup(undefined)).toEqual({});
+    expect(createLookup("not an array")).toEqual({});
+  });
+});
