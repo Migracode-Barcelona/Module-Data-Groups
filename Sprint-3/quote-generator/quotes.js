@@ -491,3 +491,33 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+// Код для генерации и отображения цитаты
+function showNewQuote() {
+  // Используем функцию pickFromArray, которая уже есть в файле
+  const randomQuote = pickFromArray(quotes);
+
+  // Находим элементы (ID "quote" и "author" важны для прохождения тестов)
+  const quoteDisplay = document.getElementById("quote");
+  const authorDisplay = document.getElementById("author");
+
+  // Проверяем, что элементы найдены, и обновляем их текст
+  if (quoteDisplay && authorDisplay) {
+    quoteDisplay.innerText = randomQuote.quote;
+    authorDisplay.innerText = randomQuote.author;
+  }
+}
+
+// Настройка приложения при загрузке страницы
+function setup() {
+  // Показываем первую случайную цитату сразу (Acceptance Criterion #1)
+  showNewQuote();
+
+  // Находим кнопку и вешаем событие клика (Acceptance Criterion #2)
+  const newQuoteBtn = document.getElementById("new-quote");
+  if (newQuoteBtn) {
+    newQuoteBtn.addEventListener("click", showNewQuote);
+  }
+}
+
+// Вызываем setup, когда страница полностью загрузится
+window.onload = setup;
