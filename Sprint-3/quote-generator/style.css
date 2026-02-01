@@ -1,1 +1,44 @@
 /** Write your CSS in here **/
+body {
+  font-family: Arial, sans-serif;
+  background-color: orange; /* light gray page background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 60px 60px;
+}
+
+.container {
+  background-color: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: inline-block;
+}
+
+#quote-text {
+  font-size: 1.3rem;
+  margin: 20px 0;
+  color: orange;
+
+}
+
+#quote-author {
+  font-size: 1rem;
+  color: orange;
+  margin: auto auto 30px 250px;
+  display: right;
+}
+
+button {
+  padding: 8px 10px;
+  font-size: 1rem;
+  color: white;
+  background-color: orange;
+  margin-left: auto;
+  display: flex;
+  border-color: orange;
+  
+}
+

@@ -478,7 +478,7 @@ const quotes = [
   },
   {
     quote: "Nothing is impossible, the word itself says, “I'm possible!”",
-    author: "-Audrey Hepburn",
+    author: "Audrey Hepburn",
   },
   {
     quote: "The only way to do great work is to love what you do.",
@@ -491,3 +491,27 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+// pickFromArray function (provided)
+function pickFromArray(choices) {
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+// quotes array already provided — do NOT change
+
+// DOM elements
+const quoteText = document.getElementById("quote-text");
+const quoteAuthor = document.getElementById("quote-author");
+const newQuoteBtn = document.getElementById("new-quote");
+
+// Function to get a random quote
+function getRandomQuote() {
+  return pickFromArray(quotes);
+}
+
+// Button click event
+newQuoteBtn.addEventListener("click", () => {
+  const quote = getRandomQuote();
+  quoteText.textContent = quote.quote; // <-- FIXED
+  quoteAuthor.textContent = quote.author ? "— " + quote.author : "";
+});
+
