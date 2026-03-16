@@ -1,3 +1,4 @@
+const BOOK_COVER_IMAGE_WIDTH = 200;
 // for the tests, do not modify this array of books
 const books = [
   {
@@ -27,23 +28,36 @@ function setupPage() {
 
 function createBookList() {
   for (const book of books) {
-    createBookListElement(book);
+    createBookElement(book);
   }
 }
 
-function createBookListElement(book) {
+function createBookElement(book) {
   const list = document.getElementById("reading-list");
   const element = document.createElement("li");
   
-  createBookListElementTitle(book, element);  
+  createBookElementTitle(book, element);  
+  createBookElementImage(book, element);
   
   list.appendChild(element);
 }
 
-function createBookListElementTitle(book, element) {
+function createBookElementTitle(data, element) {
   const title = document.createElement("p");
-  title.innerText = `${book.title} by ${book.author}`;
+  
+  title.innerText = `${data.title} by ${data.author}`;
+  
   element.appendChild(title);
+}
+
+function createBookElementImage(data, element) {
+  const image = document.createElement("img");
+
+  image.src = data.bookCoverImage;
+  image.alt = `${data.title} by ${data.author} cover`;
+  image.width = BOOK_COVER_IMAGE_WIDTH;
+
+  element.appendChild(image);
 }
 
 window.onLoad = setupPage();
