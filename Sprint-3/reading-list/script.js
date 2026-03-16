@@ -21,3 +21,29 @@ const books = [
   },
 ];
 
+function setupPage() {
+  createBookList();
+}
+
+function createBookList() {
+  for (const book of books) {
+    createBookListElement(book);
+  }
+}
+
+function createBookListElement(book) {
+  const list = document.getElementById("reading-list");
+  const element = document.createElement("li");
+  
+  createBookListElementTitle(book, element);  
+  
+  list.appendChild(element);
+}
+
+function createBookListElementTitle(book, element) {
+  const title = document.createElement("p");
+  title.innerText = `${book.title} by ${book.author}`;
+  element.appendChild(title);
+}
+
+window.onLoad = setupPage();
