@@ -38,6 +38,7 @@ function createBookElement(book) {
   
   createBookElementTitle(book, element);  
   createBookElementImage(book, element);
+  createBookElementBackground(book, element);
   
   list.appendChild(element);
 }
@@ -58,6 +59,14 @@ function createBookElementImage(data, element) {
   image.width = BOOK_COVER_IMAGE_WIDTH;
 
   element.appendChild(image);
+}
+
+function createBookElementBackground(data, element) {
+  if (data.alreadyRead) {
+    element.style.backgroundColor = "green";
+  } else {
+    element.style.backgroundColor = "red";
+  }
 }
 
 window.onLoad = setupPage();
