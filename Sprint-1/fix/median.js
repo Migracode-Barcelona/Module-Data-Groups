@@ -16,6 +16,11 @@ function calculateMedian(list) {
   //changed the "list" to "numbers" ex. list.length to numbers.lenght
   const numbers = list.filter((item) => typeof item === 'number');
 
+  //if number is [] empty return null 
+  if ( numbers.length === 0 ) {
+  return null;
+}
+
   //puts number from smallest to biggest 
   numbers.sort((a,b) => a - b);
   const middleIndex = Math.floor(numbers.length / 2);
