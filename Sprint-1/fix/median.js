@@ -6,6 +6,14 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
+
+  //add only to print arrays
+  if ( !Array.isArray(list) ) {
+    return null;
+  }
+
+  // this help to sort only numbers 
+  //changed the "list" to "numbers" ex. list.length to numbers.lenght
   const numbers = list.filter((item) => typeof item === 'number');
 
   //puts number from smallest to biggest 
