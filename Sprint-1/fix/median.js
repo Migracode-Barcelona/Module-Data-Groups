@@ -6,26 +6,27 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
+  const numbers = list.filter((item) => typeof item === 'number');
+
   //puts number from smallest to biggest 
+  numbers.sort((a,b) => a - b);
+  const middleIndex = Math.floor(numbers.length / 2);
 
-  list.sort((a,b) => a - b);
-  const middleIndex = Math.floor(list.length / 2);
 // check whether the list has even numbers
-
-  if (list.length % 2 === 0) {
+  if (numbers.length % 2 === 0) {
     //takes 2 middle numbers add them and devide them by 2
 
-    const median = (list[middleIndex - 1] + list[middleIndex]) / 2;
+    const median = (numbers[middleIndex - 1] + numbers[middleIndex]) / 2;
     return median;  
   } else {
     //takes the one number then give it back
     
-    const median = list[middleIndex];
+    const median = numbers[middleIndex];
     return median;
     
   }
 
-  const median = list.splice(middleIndex, 1)[0];
+  const median = numbers.splice(middleIndex, 1)[0];
   return median;
 }
 
