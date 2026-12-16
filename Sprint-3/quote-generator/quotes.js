@@ -15,6 +15,13 @@
 // ---------------
 // pickFromArray(['a','b','c','d'])     // maybe returns 'c'
 
+// <Console Testing>
+// to get the qoute´s lenght console log quotes.lenght
+// to pick a quote console log quotes[]
+// to print the author console log quotes[].author
+// pickFromArray(quotes) give random quotes with author (one whole object)
+// pickFromArray(quotes).author give random author only
+
 // You don't need to change this function
 function pickFromArray(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
@@ -491,3 +498,39 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+const randomQuotes = pickFromArray(quotes);
+console.log(randomQuotes);
+console.log(randomQuotes.quote);
+console.log(randomQuotes.author);
+//why need to save the card as randomQuotes?
+// ======> Because every time you call pickFromArray(quotes), it takes a new random card.
+// Without saving, you pick twice. you will pick a qoute with a different author
+// Using randomQuotes. Both lines come from the same card, so they always match.
+// <console testing>
+// pickFromArray(quotes).author takes a new card every time, so the author changes.
+// randomQuotes.author reads the same card you're already holding, so the author stays the same.
+
+const quoteElement = document.querySelector("#quote");
+quoteElement.textContent = randomQuotes.quote;
+//quoteElement is the paragraph from your HTML: <p id="quote"></p>.
+// document.querySelector("#quote")in the whole page give me what matches with the id
+// const quoteElement - keep what you found and call it quoteElement
+// quoteElement.textContent give the text inside the paragraph 
+
+const authorElement = document.querySelector("#author");
+authorElement.textContent = randomQuotes.author;
+
+const newQuoteButton = document.querySelector("#new-quote");
+newQuoteButton.addEventListener("click" ,showNewQuote);
+
+function showNewQuote () {
+  
+const randomQuotes = pickFromArray(quotes);
+
+const quoteElement = document.querySelector("#quote");
+quoteElement.textContent = randomQuotes.quote;
+
+const authorElement = document.querySelector("#author");
+authorElement.textContent = randomQuotes.author;
+}
+showNewQuote();
