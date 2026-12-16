@@ -2,7 +2,7 @@ const images = [
     "./assets/cute-cat-a.png",
     "./assets/cute-cat-b.jpg",
     "./assets/cute-cat-c.jpg",
-    // "./assets/cute-cat-d.jpg",
+    "./assets/cute-cat-d.jpg",
 ];
 // // What do these three lines find, and where?
 const backwardButton = document.querySelector("#backward-btn");

@@ -1,1 +1,48 @@
-/** Write your CSS in here **/
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f4f1ec;
+}
+
+/* All cats get the same size, so the buttons don't jump */
+#carousel-img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: 0 auto 24px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+button {
+  margin: 4px;
+  padding: 12px 18px;
+  font-size: 16px;
+  color: white;
+  background-color: #2f5d50;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #23463c;
+}
+
+/* Auto buttons while the slideshow is running */
+button:disabled {
+  color: #555555;
+  background-color: #d5d5d5;
+  cursor: not-allowed;
+}
+
+#stop {
+  background-color: #a63d2f;
+}
+
+#stop:hover {
+  background-color: #843025;
+}
